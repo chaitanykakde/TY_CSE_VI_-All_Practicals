@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>P8 LDA</title><link rel="stylesheet" href="../style.css" /></head>
+<body data-practical="p8">
+    <div class="page-wrap">
+        <div class="panel"><h2>Practical 8: Topic Modeling (LDA)</h2><p>Extract hidden topics and keywords from a document collection.</p></div>
+        <div class="panel input-grid">
+            <label for="mainText">Documents (newline separated)</label>
+            <textarea id="mainText">NLP applications include chatbot design and translation.
+Topic models help explore unlabeled corpora.
+Deep learning improves contextual understanding in text.</textarea>
+            <label for="numTopics">Number of Topics</label>
+            <input id="numTopics" type="number" value="3" min="2" max="8" />
+            <button id="runBtn">Run</button><div id="status" class="status"></div>
+        </div>
+        <div class="panel output"><h3>Output</h3><div id="outputContent"></div></div>
+    </div>
+    <footer><span>Chaitany Kakde</span><span>BT24S05F007</span></footer>
+    <script src="../script.js"></script>
+</body>
+</html>

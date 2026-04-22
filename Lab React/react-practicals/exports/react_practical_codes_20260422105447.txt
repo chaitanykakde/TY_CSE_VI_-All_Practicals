@@ -1,0 +1,1168 @@
+React Practical Code Export
+========================================
+
+This file is plain text and readable in any editor. It is grouped practical-by-practical.
+
+PRACTICAL: Practical1_Setup
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical1_Setup/index.jsx
+0001: import PracticalShell from '../../components/PracticalShell'
+0002: 
+0003: const setupSteps = [
+0004:   { title: 'Install Node.js LTS', detail: 'Verify installations using node -v and npm -v.' },
+0005:   { title: 'Scaffold project', detail: 'Use Vite React template for modern build tooling.' },
+0006:   { title: 'Install dependencies', detail: 'Install React Router and Tailwind packages.' },
+0007:   { title: 'Configure Tailwind', detail: 'Set content paths and include directives in index.css.' },
+0008:   { title: 'Run development server', detail: 'Start app with npm run dev and open local URL.' },
+0009: ]
+0010: 
+0011: const commands = [
+0012:   'npm create vite@latest react-practicals -- --template react',
+0013:   'cd react-practicals',
+0014:   'npm install',
+0015:   'npm install react-router-dom',
+0016:   'npm install -D tailwindcss postcss autoprefixer',
+0017:   'npx tailwindcss init -p',
+0018:   'npm run dev',
+0019: ]
+0020: 
+0021: function Practical1Setup() {
+0022:   return (
+0023:     <PracticalShell
+0024:       id={1}
+0025:       title="Environment Setup for React"
+0026:       description="S1 CO1: Setup workflow and foundational commands."
+0027:     >
+0028:       <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+0029:         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70">
+0030:           <h2 className="mb-4 text-lg font-semibold">Production Setup Checklist</h2>
+0031:           <ol className="space-y-3">
+0032:             {setupSteps.map((step, index) => (
+0033:               <li key={step.title} className="flex gap-3 rounded-xl bg-white p-3 shadow-sm dark:bg-slate-900">
+0034:                 <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+0035:                   {index + 1}
+0036:                 </span>
+0037:                 <div>
+0038:                   <p className="font-medium text-slate-800 dark:text-slate-100">{step.title}</p>
+0039:                   <p className="text-sm text-slate-600 dark:text-slate-300">{step.detail}</p>
+0040:                 </div>
+0041:               </li>
+0042:             ))}
+0043:           </ol>
+0044:         </div>
+0045:         <div className="rounded-2xl bg-slate-950 p-5 font-mono text-sm text-emerald-300">
+0046:           <p className="mb-3 text-xs uppercase tracking-widest text-emerald-500">Terminal Commands</p>
+0047:           <div className="space-y-2">
+0048:             {commands.map((command) => (
+0049:               <p key={command} className="rounded bg-slate-900 px-3 py-2 text-emerald-300">
+0050:                 $ {command}
+0051:               </p>
+0052:             ))}
+0053:           </div>
+0054:         </div>
+0055:       </div>
+0056:     </PracticalShell>
+0057:   )
+0058: }
+0059: 
+0060: export default Practical1Setup
+0061: 
+
+================================================================================
+
+PRACTICAL: Practical2_FirstApp
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical2_FirstApp/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function FeatureChip({ text }) {
+0005:   return <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">{text}</span>
+0006: }
+0007: 
+0008: function WelcomeWidget({ onCelebrate }) {
+0009:   return (
+0010:     <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-6 text-white shadow-xl">
+0011:       <h2 className="text-2xl font-bold">Hello React, Welcome to Your First App</h2>
+0012:       <p className="mt-2 max-w-xl text-blue-100">
+0013:         This starter module demonstrates component rendering, props, event handling, and dynamic UI updates.
+0014:       </p>
+0015:       <div className="mt-4 flex flex-wrap gap-2">
+0016:         <FeatureChip text="Reusable Components" />
+0017:         <FeatureChip text="Interactive UI" />
+0018:         <FeatureChip text="Responsive Design" />
+0019:       </div>
+0020:       <button
+0021:         type="button"
+0022:         onClick={onCelebrate}
+0023:         className="mt-6 rounded-lg bg-white px-4 py-2 font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-blue-50"
+0024:       >
+0025:         Render Success Message
+0026:       </button>
+0027:     </div>
+0028:   )
+0029: }
+0030: 
+0031: function Practical2FirstApp() {
+0032:   const [message, setMessage] = useState('')
+0033: 
+0034:   return (
+0035:     <PracticalShell id={2} title="Creating Your First React Program" description="S2 CO1, CO2: Component rendering basics.">
+0036:       <div className="space-y-4">
+0037:         <WelcomeWidget onCelebrate={() => setMessage('Your first React component rendered successfully.')} />
+0038:         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0039:           <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Live Output</p>
+0040:           <p className="mt-2 text-lg font-semibold text-emerald-600">{message || 'Click the button to view output.'}</p>
+0041:         </div>
+0042:       </div>
+0043:     </PracticalShell>
+0044:   )
+0045: }
+0046: 
+0047: export default Practical2FirstApp
+0048: 
+
+================================================================================
+
+PRACTICAL: Practical3_Calculator
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical3_Calculator/index.jsx
+0001: import { useEffect, useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: const buttonRows = [
+0005:   ['AC', 'DEL', '%', '/'],
+0006:   ['7', '8', '9', '*'],
+0007:   ['4', '5', '6', '-'],
+0008:   ['1', '2', '3', '+'],
+0009:   ['0', '.', '='],
+0010: ]
+0011: 
+0012: function Practical3Calculator() {
+0013:   const [expression, setExpression] = useState('')
+0014:   const [result, setResult] = useState('0')
+0015: 
+0016:   const appendToken = (token) => {
+0017:     setExpression((prev) => `${prev}${token}`)
+0018:   }
+0019: 
+0020:   const evaluateExpression = () => {
+0021:     if (!expression.trim()) return
+0022:     try {
+0023:       const safeExpression = expression.replace(/%/g, '/100')
+0024:       const computed = Function(`"use strict"; return (${safeExpression})`)()
+0025:       setResult(String(Number.isFinite(computed) ? Number(computed.toFixed(6)) : 'Error'))
+0026:       setExpression(String(computed))
+0027:     } catch {
+0028:       setResult('Error')
+0029:     }
+0030:   }
+0031: 
+0032:   const handleButtonClick = (value) => {
+0033:     if (value === 'AC') {
+0034:       setExpression('')
+0035:       setResult('0')
+0036:       return
+0037:     }
+0038:     if (value === 'DEL') {
+0039:       setExpression((prev) => prev.slice(0, -1))
+0040:       return
+0041:     }
+0042:     if (value === '=') {
+0043:       evaluateExpression()
+0044:       return
+0045:     }
+0046:     appendToken(value)
+0047:   }
+0048: 
+0049:   useEffect(() => {
+0050:     const onKeyDown = (event) => {
+0051:       const allowed = '0123456789+-*/%.'
+0052:       if (allowed.includes(event.key)) appendToken(event.key)
+0053:       if (event.key === 'Enter') {
+0054:         event.preventDefault()
+0055:         evaluateExpression()
+0056:       }
+0057:       if (event.key === 'Backspace') setExpression((prev) => prev.slice(0, -1))
+0058:       if (event.key.toLowerCase() === 'c') {
+0059:         setExpression('')
+0060:         setResult('0')
+0061:       }
+0062:     }
+0063:     window.addEventListener('keydown', onKeyDown)
+0064:     return () => window.removeEventListener('keydown', onKeyDown)
+0065:   }, [expression])
+0066: 
+0067:   return (
+0068:     <PracticalShell id={3} title="Advanced Calculator Application" description="S2 CO2: Real keypad with expression evaluation and keyboard support.">
+0069:       <div className="mx-auto max-w-sm rounded-3xl bg-slate-950 p-4 shadow-2xl">
+0070:         <div className="rounded-2xl bg-slate-900 p-4 text-right">
+0071:           <p className="min-h-6 break-all text-sm text-slate-400">{expression || '0'}</p>
+0072:           <p className="mt-1 min-h-10 break-all text-3xl font-bold text-emerald-300">{result}</p>
+0073:         </div>
+0074:         <div className="mt-4 grid grid-cols-4 gap-2">
+0075:           {buttonRows.flat().map((button) => (
+0076:             <button
+0077:               key={button}
+0078:               type="button"
+0079:               onClick={() => handleButtonClick(button)}
+0080:               className={`rounded-xl py-3 text-lg font-semibold transition active:scale-95 ${
+0081:                 button === '='
+0082:                   ? 'col-span-2 bg-blue-600 text-white hover:bg-blue-500'
+0083:                   : ['AC', 'DEL'].includes(button)
+0084:                     ? 'bg-rose-500/80 text-white hover:bg-rose-500'
+0085:                     : ['/', '*', '-', '+', '%'].includes(button)
+0086:                       ? 'bg-indigo-500/80 text-white hover:bg-indigo-500'
+0087:                       : 'bg-slate-800 text-slate-100 hover:bg-slate-700'
+0088:               }`}
+0089:             >
+0090:               {button}
+0091:             </button>
+0092:           ))}
+0093:         </div>
+0094:         <p className="mt-3 text-center text-xs text-slate-400">Tip: Use keyboard numbers/operators + Enter/Backspace/C</p>
+0095:       </div>
+0096:     </PracticalShell>
+0097:   )
+0098: }
+0099: 
+0100: export default Practical3Calculator
+0101: 
+
+================================================================================
+
+PRACTICAL: Practical4_LoginRegister
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical4_LoginRegister/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function Practical4LoginRegister() {
+0005:   const [isLogin, setIsLogin] = useState(true)
+0006:   const [formData, setFormData] = useState({ name: '', email: '', password: '' })
+0007:   const [showPassword, setShowPassword] = useState(false)
+0008:   const [errors, setErrors] = useState({})
+0009:   const [message, setMessage] = useState({ type: '', text: '' })
+0010: 
+0011:   const onChange = (event) => {
+0012:     const { name, value } = event.target
+0013:     setFormData((prev) => ({ ...prev, [name]: value }))
+0014:     setErrors((prev) => ({ ...prev, [name]: '' }))
+0015:   }
+0016: 
+0017:   const validate = () => {
+0018:     const nextErrors = {}
+0019:     if (!isLogin && formData.name.trim().length < 3) nextErrors.name = 'Enter minimum 3 characters.'
+0020:     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) nextErrors.email = 'Enter a valid email address.'
+0021:     if (formData.password.length < 6) nextErrors.password = 'Password must be at least 6 characters.'
+0022:     setErrors(nextErrors)
+0023:     return Object.keys(nextErrors).length === 0
+0024:   }
+0025: 
+0026:   const handleSubmit = (event) => {
+0027:     event.preventDefault()
+0028:     if (!validate()) return
+0029:     setMessage({
+0030:       type: 'success',
+0031:       text: isLogin ? 'Login successful. Redirecting to dashboard...' : 'Account created successfully. Welcome!',
+0032:     })
+0033:   }
+0034: 
+0035:   return (
+0036:     <PracticalShell id={4} title="Modern Login and Registration" description="S2 CO2: Real-world auth UI with validation and password visibility.">
+0037:       <div className="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-slate-200 shadow-lg dark:border-slate-700 md:grid-cols-2">
+0038:         <div className="bg-gradient-to-br from-blue-700 to-indigo-700 p-6 text-white">
+0039:           <p className="text-sm uppercase tracking-widest text-blue-100">{isLogin ? 'Sign in' : 'Create account'}</p>
+0040:           <h2 className="mt-2 text-2xl font-bold">{isLogin ? 'Welcome back' : 'Join the platform'}</h2>
+0041:           <p className="mt-2 text-blue-100">
+0042:             Google and Paytm inspired minimal authentication layout with practical form validation.
+0043:           </p>
+0044:         </div>
+0045:         <form onSubmit={handleSubmit} className="space-y-3 bg-white p-6 dark:bg-slate-900">
+0046:           <div className={`space-y-3 transition-all ${isLogin ? 'max-h-0 overflow-hidden opacity-0' : 'max-h-40 opacity-100'}`}>
+0047:             {!isLogin && (
+0048:               <div>
+0049:                 <input
+0050:                   name="name"
+0051:                   value={formData.name}
+0052:                   onChange={onChange}
+0053:                   placeholder="Full name"
+0054:                   className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-800"
+0055:                 />
+0056:                 {errors.name && <p className="mt-1 text-xs text-rose-500">{errors.name}</p>}
+0057:               </div>
+0058:             )}
+0059:           </div>
+0060:           <div>
+0061:             <input
+0062:               name="email"
+0063:               value={formData.email}
+0064:               onChange={onChange}
+0065:               placeholder="Email"
+0066:               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-800"
+0067:             />
+0068:             {errors.email && <p className="mt-1 text-xs text-rose-500">{errors.email}</p>}
+0069:           </div>
+0070:           <div>
+0071:             <div className="flex rounded-lg border border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+0072:               <input
+0073:                 name="password"
+0074:                 type={showPassword ? 'text' : 'password'}
+0075:                 value={formData.password}
+0076:                 onChange={onChange}
+0077:                 placeholder="Password"
+0078:                 className="w-full bg-transparent px-3 py-2 outline-none"
+0079:               />
+0080:               <button
+0081:                 type="button"
+0082:                 onClick={() => setShowPassword((prev) => !prev)}
+0083:                 className="px-3 text-sm font-medium text-slate-600 dark:text-slate-300"
+0084:               >
+0085:                 {showPassword ? 'Hide' : 'Show'}
+0086:               </button>
+0087:             </div>
+0088:             {errors.password && <p className="mt-1 text-xs text-rose-500">{errors.password}</p>}
+0089:           </div>
+0090:           <button type="submit" className="w-full rounded-lg bg-blue-600 py-2 font-semibold text-white transition hover:bg-blue-500">
+0091:             {isLogin ? 'Login' : 'Register'}
+0092:           </button>
+0093:           <button
+0094:             type="button"
+0095:             onClick={() => {
+0096:               setIsLogin((prev) => !prev)
+0097:               setErrors({})
+0098:               setMessage({ type: '', text: '' })
+0099:             }}
+0100:             className="w-full text-sm font-medium text-blue-600 dark:text-blue-400"
+0101:           >
+0102:             {isLogin ? "Don't have an account? Register" : 'Already registered? Login'}
+0103:           </button>
+0104:           {message.text && (
+0105:             <p className={`text-sm font-medium ${message.type === 'success' ? 'text-emerald-600' : 'text-rose-500'}`}>
+0106:               {message.text}
+0107:             </p>
+0108:           )}
+0109:         </form>
+0110:       </div>
+0111:     </PracticalShell>
+0112:   )
+0113: }
+0114: 
+0115: export default Practical4LoginRegister
+0116: 
+
+================================================================================
+
+PRACTICAL: Practical5_FunctionClass
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical5_FunctionClass/index.jsx
+0001: import { Component } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function FunctionalGreeting() {
+0005:   return (
+0006:     <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-900/30">
+0007:       <p className="font-semibold text-blue-700 dark:text-blue-300">Functional Component</p>
+0008:       <p className="mt-2 text-sm text-blue-600 dark:text-blue-200">Uses hooks and concise syntax. Great for modern React workflows.</p>
+0009:     </div>
+0010:   )
+0011: }
+0012: 
+0013: class ClassGreeting extends Component {
+0014:   state = { views: 0 }
+0015: 
+0016:   render() {
+0017:     return (
+0018:       <div className="rounded-xl border border-purple-200 bg-purple-50 p-4 dark:border-purple-800 dark:bg-purple-900/30">
+0019:         <p className="font-semibold text-purple-700 dark:text-purple-300">Class Component</p>
+0020:         <p className="mt-2 text-sm text-purple-600 dark:text-purple-200">Supports lifecycle methods and state management in OOP style.</p>
+0021:         <button
+0022:           type="button"
+0023:           onClick={() => this.setState((prev) => ({ views: prev.views + 1 }))}
+0024:           className="mt-3 rounded bg-purple-600 px-3 py-1 text-xs font-semibold text-white"
+0025:         >
+0026:           Class Clicks: {this.state.views}
+0027:         </button>
+0028:       </div>
+0029:     )
+0030:   }
+0031: }
+0032: 
+0033: function Practical5FunctionClass() {
+0034:   return (
+0035:     <PracticalShell id={5} title="Function and Class Components" description="S2 CO3: Understand both component types.">
+0036:       <div className="grid gap-4 md:grid-cols-2">
+0037:         <FunctionalGreeting />
+0038:         <ClassGreeting />
+0039:       </div>
+0040:     </PracticalShell>
+0041:   )
+0042: }
+0043: 
+0044: export default Practical5FunctionClass
+0045: 
+
+================================================================================
+
+PRACTICAL: Practical6_ParentChild
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical6_ParentChild/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function ChildComponent({ message }) {
+0005:   return (
+0006:     <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-900/30">
+0007:       <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Child Component</p>
+0008:       <p className="text-sm text-emerald-700 dark:text-emerald-200">{message}</p>
+0009:     </div>
+0010:   )
+0011: }
+0012: 
+0013: function Practical6ParentChild() {
+0014:   const [parentMessage, setParentMessage] = useState('Message from Parent: React props make components reusable.')
+0015: 
+0016:   return (
+0017:     <PracticalShell id={6} title="Parent to Child Props" description="S2 CO3: Pass and render data via props.">
+0018:       <div className="grid gap-4 md:grid-cols-2">
+0019:         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0020:           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Parent Component</p>
+0021:           <textarea
+0022:             value={parentMessage}
+0023:             onChange={(event) => setParentMessage(event.target.value)}
+0024:             rows={4}
+0025:             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-600 dark:bg-slate-900"
+0026:           />
+0027:         </div>
+0028:         <ChildComponent message={parentMessage} />
+0029:       </div>
+0030:     </PracticalShell>
+0031:   )
+0032: }
+0033: 
+0034: export default Practical6ParentChild
+0035: 
+
+================================================================================
+
+PRACTICAL: Practical7_StateLifecycle
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical7_StateLifecycle/index.jsx
+0001: import { useEffect, useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function Practical7StateLifecycle() {
+0005:   const [seconds, setSeconds] = useState(0)
+0006:   const [isRunning, setIsRunning] = useState(false)
+0007:   const [status, setStatus] = useState('Idle')
+0008:   const [mountTime] = useState(() => new Date().toLocaleTimeString())
+0009: 
+0010:   useEffect(() => {
+0011:     if (!isRunning) return undefined
+0012:     setStatus('Running')
+0013:     const timer = setInterval(() => setSeconds((prev) => prev + 1), 1000)
+0014:     return () => {
+0015:       clearInterval(timer)
+0016:       setStatus('Paused')
+0017:     }
+0018:   }, [isRunning])
+0019: 
+0020:   return (
+0021:     <PracticalShell id={7} title="State and Lifecycle" description="S2 CO3: useState + useEffect lifecycle simulation.">
+0022:       <div className="max-w-md rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70">
+0023:         <p className="text-xs uppercase tracking-widest text-slate-500">Mounted at {mountTime}</p>
+0024:         <p className="mt-2 text-4xl font-bold text-blue-600 dark:text-blue-300">{seconds}s</p>
+0025:         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Lifecycle status: {status}</p>
+0026:         <div className="mt-4 flex gap-2">
+0027:           <button onClick={() => setIsRunning((prev) => !prev)} className="rounded-lg bg-blue-600 px-4 py-2 text-white">
+0028:             {isRunning ? 'Pause' : 'Start'}
+0029:           </button>
+0030:           <button
+0031:             onClick={() => {
+0032:               setSeconds(0)
+0033:               setIsRunning(false)
+0034:               setStatus('Reset')
+0035:             }}
+0036:             className="rounded-lg bg-slate-200 px-4 py-2 dark:bg-slate-700"
+0037:           >
+0038:             Reset
+0039:           </button>
+0040:         </div>
+0041:       </div>
+0042:     </PracticalShell>
+0043:   )
+0044: }
+0045: 
+0046: export default Practical7StateLifecycle
+0047: 
+
+================================================================================
+
+PRACTICAL: Practical8_ListsKeys
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical8_ListsKeys/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function Practical8ListsKeys() {
+0005:   const [topic, setTopic] = useState('')
+0006:   const [topics, setTopics] = useState([
+0007:     { id: crypto.randomUUID(), label: 'React Components' },
+0008:     { id: crypto.randomUUID(), label: 'React State' },
+0009:     { id: crypto.randomUUID(), label: 'React Props' },
+0010:   ])
+0011:   const [search, setSearch] = useState('')
+0012: 
+0013:   const addTopic = () => {
+0014:     if (!topic.trim()) return
+0015:     setTopics((prev) => [...prev, { id: crypto.randomUUID(), label: topic.trim() }])
+0016:     setTopic('')
+0017:   }
+0018: 
+0019:   const removeTopic = (id) => setTopics((prev) => prev.filter((item) => item.id !== id))
+0020: 
+0021:   const filteredTopics = topics.filter((item) => item.label.toLowerCase().includes(search.toLowerCase()))
+0022: 
+0023:   return (
+0024:     <PracticalShell id={8} title="Lists and Keys" description="S2 CO3: Dynamic rendering using unique keys.">
+0025:       <div className="max-w-lg space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70">
+0026:         <div className="flex gap-2">
+0027:           <input
+0028:             value={topic}
+0029:             onChange={(event) => setTopic(event.target.value)}
+0030:             placeholder="Add new topic"
+0031:             className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900"
+0032:           />
+0033:           <button onClick={addTopic} className="rounded-lg bg-blue-600 px-4 py-2 text-white">
+0034:             Add
+0035:           </button>
+0036:         </div>
+0037:         <input
+0038:           value={search}
+0039:           onChange={(event) => setSearch(event.target.value)}
+0040:           placeholder="Filter topics..."
+0041:           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900"
+0042:         />
+0043:         <ul className="space-y-2">
+0044:           {filteredTopics.map((item) => (
+0045:             <li key={item.id} className="flex items-center justify-between rounded-lg bg-white p-3 text-sm shadow dark:bg-slate-900">
+0046:               <span>{item.label}</span>
+0047:               <button onClick={() => removeTopic(item.id)} className="rounded bg-rose-500 px-2 py-1 text-xs text-white">
+0048:                 Remove
+0049:               </button>
+0050:             </li>
+0051:           ))}
+0052:           {!filteredTopics.length && <li className="text-sm text-slate-500">No matching topics.</li>}
+0053:         </ul>
+0054:       </div>
+0055:     </PracticalShell>
+0056:   )
+0057: }
+0058: 
+0059: export default Practical8ListsKeys
+0060: 
+
+================================================================================
+
+PRACTICAL: Practical9_Events
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical9_Events/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function Practical9Events() {
+0005:   const [clickCount, setClickCount] = useState(0)
+0006:   const [name, setName] = useState('')
+0007:   const [hovering, setHovering] = useState(false)
+0008:   const [color, setColor] = useState('#4f46e5')
+0009: 
+0010:   return (
+0011:     <PracticalShell id={9} title="Event Handling in React" description="S2 CO4: Click, input and hover events.">
+0012:       <div className="grid gap-4 md:grid-cols-3">
+0013:         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0014:           <p className="mb-2 text-sm font-medium">Click Event</p>
+0015:           <button onClick={() => setClickCount((prev) => prev + 1)} className="rounded-lg bg-blue-600 px-3 py-2 text-white">
+0016:             Click Me
+0017:           </button>
+0018:           <p className="mt-2 text-sm">Count: {clickCount}</p>
+0019:         </div>
+0020:         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0021:           <p className="mb-2 text-sm font-medium">Input Event</p>
+0022:           <input
+0023:             value={name}
+0024:             onChange={(event) => setName(event.target.value)}
+0025:             placeholder="Type your name"
+0026:             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900"
+0027:           />
+0028:           <p className="mt-2 text-sm">Hello, {name || 'Guest'}!</p>
+0029:         </div>
+0030:         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0031:           <p className="mb-2 text-sm font-medium">Hover Event</p>
+0032:           <div
+0033:             onMouseEnter={() => setHovering(true)}
+0034:             onMouseLeave={() => setHovering(false)}
+0035:             style={{ backgroundColor: color }}
+0036:             className="rounded-lg p-3 text-center text-white transition-all"
+0037:           >
+0038:             Hover Here
+0039:           </div>
+0040:           <p className="mt-2 text-sm">{hovering ? 'Mouse is hovering.' : 'Mouse is not hovering.'}</p>
+0041:           <input type="color" value={color} onChange={(event) => setColor(event.target.value)} className="mt-2 h-8 w-12 cursor-pointer rounded border" />
+0042:         </div>
+0043:       </div>
+0044:     </PracticalShell>
+0045:   )
+0046: }
+0047: 
+0048: export default Practical9Events
+0049: 
+
+================================================================================
+
+PRACTICAL: Practical10_Composition
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical10_Composition/index.jsx
+0001: import PracticalShell from '../../components/PracticalShell'
+0002: 
+0003: function InfoCard({ title, badge, children, footer }) {
+0004:   return (
+0005:     <article className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0006:       <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-300">{badge}</p>
+0007:       <h3 className="mb-2 text-lg font-semibold">{title}</h3>
+0008:       <div className="text-sm text-slate-700 dark:text-slate-300">{children}</div>
+0009:       <div className="mt-3 text-xs text-slate-500 dark:text-slate-400">{footer}</div>
+0010:     </article>
+0011:   )
+0012: }
+0013: 
+0014: function Practical10Composition() {
+0015:   return (
+0016:     <PracticalShell id={10} title="Composition in React" description="S2 CO4: Build reusable component structures.">
+0017:       <div className="grid gap-4 md:grid-cols-2">
+0018:         <InfoCard title="Google-style Search Module" badge="Search UX" footer="Reusable card with custom content">
+0019:           Compose reusable UI blocks by injecting specific content through props and children.
+0020:         </InfoCard>
+0021:         <InfoCard title="Amazon-style Product Module" badge="Commerce UX" footer="Same wrapper, different use case">
+0022:           Parent layout stays stable while each card body customizes itself through composition.
+0023:         </InfoCard>
+0024:       </div>
+0025:     </PracticalShell>
+0026:   )
+0027: }
+0028: 
+0029: export default Practical10Composition
+0030: 
+
+================================================================================
+
+PRACTICAL: Practical11_Forms
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical11_Forms/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function Practical11Forms() {
+0005:   const [formData, setFormData] = useState({
+0006:     fullName: '',
+0007:     email: '',
+0008:     phone: '',
+0009:     city: '',
+0010:     course: '',
+0011:     semester: '',
+0012:     mode: 'offline',
+0013:     terms: false,
+0014:   })
+0015:   const [errors, setErrors] = useState({})
+0016:   const [submitted, setSubmitted] = useState(null)
+0017: 
+0018:   const onChange = (event) => {
+0019:     const { name, value, type, checked } = event.target
+0020:     // Support checkbox and standard input controls with one handler.
+0021:     setFormData((prev) => ({ ...prev, [name]: value }))
+0022:     if (type === 'checkbox') setFormData((prev) => ({ ...prev, [name]: checked }))
+0023:     setErrors((prev) => ({ ...prev, [name]: '' }))
+0024:   }
+0025: 
+0026:   const validate = () => {
+0027:     const nextErrors = {}
+0028:     if (formData.fullName.trim().length < 3) nextErrors.fullName = 'Name should be at least 3 characters.'
+0029:     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) nextErrors.email = 'Enter valid email.'
+0030:     if (!/^\d{10}$/.test(formData.phone)) nextErrors.phone = 'Phone must be 10 digits.'
+0031:     if (!formData.city.trim()) nextErrors.city = 'City is required.'
+0032:     if (!formData.course.trim()) nextErrors.course = 'Course is required.'
+0033:     if (!formData.semester) nextErrors.semester = 'Select semester.'
+0034:     if (!formData.terms) nextErrors.terms = 'You must accept terms.'
+0035:     setErrors(nextErrors)
+0036:     return Object.keys(nextErrors).length === 0
+0037:   }
+0038: 
+0039:   const onSubmit = (event) => {
+0040:     event.preventDefault()
+0041:     if (!validate()) return
+0042:     setSubmitted(formData)
+0043:   }
+0044: 
+0045:   return (
+0046:     <PracticalShell id={11} title="Smart Admission Form" description="S2 CO5: Controlled form with real-world validation feedback.">
+0047:       <form onSubmit={onSubmit} className="grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70 md:grid-cols-2">
+0048:         <div>
+0049:           <input name="fullName" value={formData.fullName} onChange={onChange} placeholder="Full Name" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-900" />
+0050:           {errors.fullName && <p className="mt-1 text-xs text-rose-500">{errors.fullName}</p>}
+0051:         </div>
+0052:         <div>
+0053:           <input name="email" value={formData.email} onChange={onChange} placeholder="Email" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-900" />
+0054:           {errors.email && <p className="mt-1 text-xs text-rose-500">{errors.email}</p>}
+0055:         </div>
+0056:         <div>
+0057:           <input name="phone" value={formData.phone} onChange={onChange} placeholder="Phone (10 digits)" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-900" />
+0058:           {errors.phone && <p className="mt-1 text-xs text-rose-500">{errors.phone}</p>}
+0059:         </div>
+0060:         <div>
+0061:           <input name="city" value={formData.city} onChange={onChange} placeholder="City" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-900" />
+0062:           {errors.city && <p className="mt-1 text-xs text-rose-500">{errors.city}</p>}
+0063:         </div>
+0064:         <div>
+0065:           <input name="course" value={formData.course} onChange={onChange} placeholder="Course" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-900" />
+0066:           {errors.course && <p className="mt-1 text-xs text-rose-500">{errors.course}</p>}
+0067:         </div>
+0068:         <div>
+0069:           <select name="semester" value={formData.semester} onChange={onChange} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-900">
+0070:             <option value="">Select Semester</option>
+0071:             <option value="1">Semester 1</option>
+0072:             <option value="2">Semester 2</option>
+0073:             <option value="3">Semester 3</option>
+0074:             <option value="4">Semester 4</option>
+0075:           </select>
+0076:           {errors.semester && <p className="mt-1 text-xs text-rose-500">{errors.semester}</p>}
+0077:         </div>
+0078:         <div className="md:col-span-2">
+0079:           <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Learning Mode</p>
+0080:           <div className="flex gap-3">
+0081:             {['offline', 'online', 'hybrid'].map((mode) => (
+0082:               <label key={mode} className="flex items-center gap-2 text-sm">
+0083:                 <input type="radio" name="mode" value={mode} checked={formData.mode === mode} onChange={onChange} />
+0084:                 {mode}
+0085:               </label>
+0086:             ))}
+0087:           </div>
+0088:         </div>
+0089:         <div className="md:col-span-2">
+0090:           <label className="flex items-center gap-2 text-sm">
+0091:             <input type="checkbox" name="terms" checked={formData.terms} onChange={onChange} />
+0092:             I agree to the terms and data policy.
+0093:           </label>
+0094:           {errors.terms && <p className="mt-1 text-xs text-rose-500">{errors.terms}</p>}
+0095:         </div>
+0096:         <button type="submit" className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-500 md:col-span-2">Submit Application</button>
+0097:       </form>
+0098:       {submitted && (
+0099:         <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700 dark:border-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+0100:           Submission received for {submitted.fullName}. Mode: {submitted.mode}, Course: {submitted.course}, Semester: {submitted.semester}.
+0101:         </div>
+0102:       )}
+0103:     </PracticalShell>
+0104:   )
+0105: }
+0106: 
+0107: export default Practical11Forms
+0108: 
+
+================================================================================
+
+PRACTICAL: Practical12_ConditionalRendering
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical12_ConditionalRendering/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function Practical12ConditionalRendering() {
+0005:   const [isLoggedIn, setIsLoggedIn] = useState(false)
+0006:   const [isPremium, setIsPremium] = useState(false)
+0007: 
+0008:   return (
+0009:     <PracticalShell id={12} title="Conditional Rendering" description="S2 CO5: Show and hide UI based on state.">
+0010:       <div className="max-w-xl rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70">
+0011:         <div className="flex flex-wrap gap-2">
+0012:           <button onClick={() => setIsLoggedIn((prev) => !prev)} className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white">
+0013:             {isLoggedIn ? 'Logout' : 'Login'}
+0014:           </button>
+0015:           <button
+0016:             onClick={() => setIsPremium((prev) => !prev)}
+0017:             className="rounded-lg bg-purple-600 px-4 py-2 font-medium text-white"
+0018:             disabled={!isLoggedIn}
+0019:           >
+0020:             {isPremium ? 'Disable Premium' : 'Enable Premium'}
+0021:           </button>
+0022:         </div>
+0023:         <div className="mt-4 rounded-lg bg-white p-4 dark:bg-slate-900">
+0024:           {isLoggedIn ? (
+0025:             <div>
+0026:               <p className="text-emerald-600">Welcome back! You are logged in.</p>
+0027:               {isPremium ? (
+0028:                 <p className="mt-2 rounded bg-purple-100 p-2 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">Premium panel unlocked: streaming in 4K + no ads.</p>
+0029:               ) : (
+0030:                 <p className="mt-2 rounded bg-amber-100 p-2 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Upgrade to premium to unlock advanced features.</p>
+0031:               )}
+0032:             </div>
+0033:           ) : (
+0034:             <p className="text-amber-600">Please login to access private content.</p>
+0035:           )}
+0036:         </div>
+0037:       </div>
+0038:     </PracticalShell>
+0039:   )
+0040: }
+0041: 
+0042: export default Practical12ConditionalRendering
+0043: 
+
+================================================================================
+
+PRACTICAL: Practical13_UseStateHook
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical13_UseStateHook/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: function Practical13UseStateHook() {
+0005:   const [count, setCount] = useState(0)
+0006:   const [theme, setTheme] = useState('Light')
+0007:   const [status, setStatus] = useState('Learning hooks')
+0008:   const [likes, setLikes] = useState(0)
+0009: 
+0010:   return (
+0011:     <PracticalShell id={13} title="useState Hook Demo" description="S2 CO5: Counter and multiple state variables.">
+0012:       <div className="max-w-lg space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70">
+0013:         <p className="text-3xl font-bold">Counter: {count}</p>
+0014:         <div className="flex flex-wrap gap-2">
+0015:           <button onClick={() => setCount((prev) => prev + 1)} className="rounded-lg bg-blue-600 px-4 py-2 text-white">Increment</button>
+0016:           <button onClick={() => setCount((prev) => prev - 1)} className="rounded-lg bg-indigo-600 px-4 py-2 text-white">Decrement</button>
+0017:           <button onClick={() => setCount(0)} className="rounded-lg bg-slate-300 px-4 py-2 dark:bg-slate-700">Reset</button>
+0018:         </div>
+0019:         <div className="rounded-lg bg-white p-3 text-sm dark:bg-slate-900">
+0020:           <p>Theme State: {theme}</p>
+0021:           <p>Status State: {status}</p>
+0022:           <p>Likes State: {likes}</p>
+0023:           <button onClick={() => setTheme((prev) => (prev === 'Light' ? 'Dark' : 'Light'))} className="mt-2 mr-2 rounded bg-purple-600 px-3 py-1 text-white">Toggle Theme</button>
+0024:           <button onClick={() => setStatus('State updated successfully')} className="mt-2 mr-2 rounded bg-emerald-600 px-3 py-1 text-white">Update Status</button>
+0025:           <button onClick={() => setLikes((prev) => prev + 1)} className="mt-2 rounded bg-rose-600 px-3 py-1 text-white">Like</button>
+0026:         </div>
+0027:       </div>
+0028:     </PracticalShell>
+0029:   )
+0030: }
+0031: 
+0032: export default Practical13UseStateHook
+0033: 
+
+================================================================================
+
+PRACTICAL: Practical14_CustomHooks
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical14_CustomHooks/index.jsx
+0001: import { useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: // Reusable custom hook for any input field.
+0005: function useInput(initialValue) {
+0006:   const [value, setValue] = useState(initialValue)
+0007:   const onChange = (event) => setValue(event.target.value)
+0008:   const reset = () => setValue(initialValue)
+0009:   return { value, onChange, reset }
+0010: }
+0011: 
+0012: function useToggle(defaultValue = false) {
+0013:   const [value, setValue] = useState(defaultValue)
+0014:   const toggle = () => setValue((prev) => !prev)
+0015:   return { value, toggle }
+0016: }
+0017: 
+0018: function Practical14CustomHooks() {
+0019:   const email = useInput('')
+0020:   const skill = useInput('')
+0021:   const notifications = useToggle(true)
+0022: 
+0023:   return (
+0024:     <PracticalShell id={14} title="Build Your Custom Hook" description="S2 CO5: Reusable hook abstraction.">
+0025:       <div className="max-w-md space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70">
+0026:         <input value={email.value} onChange={email.onChange} placeholder="Email" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900" />
+0027:         <input value={skill.value} onChange={skill.onChange} placeholder="Favorite Skill" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900" />
+0028:         <button onClick={notifications.toggle} className="rounded-lg bg-purple-600 px-4 py-2 text-white">
+0029:           Notifications: {notifications.value ? 'On' : 'Off'}
+0030:         </button>
+0031:         <button
+0032:           onClick={() => {
+0033:             email.reset()
+0034:             skill.reset()
+0035:           }}
+0036:           className="rounded-lg bg-blue-600 px-4 py-2 text-white"
+0037:         >
+0038:           Reset Fields
+0039:         </button>
+0040:         <p className="text-sm text-slate-600 dark:text-slate-300">
+0041:           Preview: {email.value || 'email'} | {skill.value || 'skill'} | Alerts: {notifications.value ? 'enabled' : 'disabled'}
+0042:         </p>
+0043:       </div>
+0044:     </PracticalShell>
+0045:   )
+0046: }
+0047: 
+0048: export default Practical14CustomHooks
+0049: 
+
+================================================================================
+
+PRACTICAL: Practical15_Deployment
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical15_Deployment/index.jsx
+0001: import PracticalShell from '../../components/PracticalShell'
+0002: 
+0003: const deploymentSteps = [
+0004:   'Build production files using npm run build.',
+0005:   'Open IIS Manager and create a new website for the dist folder.',
+0006:   'Enable static content and configure default document.',
+0007:   'Use FileZilla to connect to remote server via SFTP/FTP.',
+0008:   'Upload dist contents to the server web root folder.',
+0009:   'Restart website and verify route fallback configuration.',
+0010: ]
+0011: 
+0012: function Practical15Deployment() {
+0013:   return (
+0014:     <PracticalShell id={15} title="Deploying on IIS and FileZilla" description="S2 CO4: Deployment process demonstration.">
+0015:       <div className="grid gap-4 lg:grid-cols-2">
+0016:         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0017:           <h2 className="mb-3 text-lg font-semibold">Deployment Checklist</h2>
+0018:           <ol className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+0019:             {deploymentSteps.map((step, index) => (
+0020:               <li key={step} className="flex gap-3 rounded-lg bg-white p-3 dark:bg-slate-900">
+0021:                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">{index + 1}</span>
+0022:                 <span>{step}</span>
+0023:               </li>
+0024:             ))}
+0025:           </ol>
+0026:         </div>
+0027:         <div className="rounded-2xl bg-slate-950 p-4 font-mono text-sm text-emerald-300">
+0028:           <p className="mb-2 text-xs uppercase tracking-widest text-emerald-500">Deployment Commands</p>
+0029:           <p className="rounded bg-slate-900 px-3 py-2">npm run build</p>
+0030:           <p className="mt-2 rounded bg-slate-900 px-3 py-2"># IIS: point site path to dist/</p>
+0031:           <p className="mt-2 rounded bg-slate-900 px-3 py-2"># FileZilla: upload build output</p>
+0032:           <p className="mt-2 rounded bg-slate-900 px-3 py-2"># Verify https://your-domain</p>
+0033:         </div>
+0034:       </div>
+0035:     </PracticalShell>
+0036:   )
+0037: }
+0038: 
+0039: export default Practical15Deployment
+0040: 
+
+================================================================================
+
+PRACTICAL: Practical16_GroceryApp
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical16_GroceryApp/index.jsx
+0001: import { useMemo, useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: const products = [
+0005:   { id: 'p1', name: 'Organic Apples', price: 120, image: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=300&q=80' },
+0006:   { id: 'p2', name: 'Fresh Bananas', price: 60, image: 'https://images.unsplash.com/photo-1574226516831-e1dff420e37f?auto=format&fit=crop&w=300&q=80' },
+0007:   { id: 'p3', name: 'Brown Eggs (12)', price: 95, image: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=300&q=80' },
+0008:   { id: 'p4', name: 'Whole Wheat Bread', price: 55, image: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=300&q=80' },
+0009:   { id: 'p5', name: 'Farm Milk (1L)', price: 48, image: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=300&q=80' },
+0010:   { id: 'p6', name: 'Tomatoes', price: 40, image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=300&q=80' },
+0011: ]
+0012: 
+0013: function Practical16GroceryApp() {
+0014:   const [cart, setCart] = useState([])
+0015: 
+0016:   const addToCart = (product) => {
+0017:     setCart((prev) => {
+0018:       const existing = prev.find((item) => item.id === product.id)
+0019:       if (existing) return prev.map((item) => (item.id === product.id ? { ...item, qty: item.qty + 1 } : item))
+0020:       return [...prev, { ...product, qty: 1 }]
+0021:     })
+0022:   }
+0023: 
+0024:   const changeQuantity = (id, type) => {
+0025:     setCart((prev) =>
+0026:       prev
+0027:         .map((item) => (item.id === id ? { ...item, qty: type === 'inc' ? item.qty + 1 : item.qty - 1 } : item))
+0028:         .filter((item) => item.qty > 0),
+0029:     )
+0030:   }
+0031: 
+0032:   const totalItems = useMemo(() => cart.reduce((total, item) => total + item.qty, 0), [cart])
+0033:   const totalAmount = useMemo(() => cart.reduce((total, item) => total + item.qty * item.price, 0), [cart])
+0034: 
+0035:   return (
+0036:     <PracticalShell id={16} title="Amazon-Inspired Grocery Mini Store" description="S2 CO3, CO5: Product cards, cart actions and quantity controls.">
+0037:       <div className="mb-4 flex items-center justify-between rounded-2xl bg-slate-900 px-4 py-3 text-white">
+0038:         <h2 className="text-lg font-semibold">FreshBasket Store</h2>
+0039:         <div className="rounded-full bg-blue-600 px-3 py-1 text-sm">Cart: {totalItems} items</div>
+0040:       </div>
+0041:       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+0042:         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+0043:           {products.map((product) => (
+0044:             <article key={product.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800">
+0045:               <img src={product.image} alt={product.name} className="h-36 w-full object-cover" />
+0046:               <div className="space-y-2 p-4">
+0047:                 <h3 className="font-semibold">{product.name}</h3>
+0048:                 <p className="text-sm text-slate-600 dark:text-slate-300">Rs. {product.price}</p>
+0049:                 <button onClick={() => addToCart(product)} className="w-full rounded-lg bg-amber-500 py-2 text-sm font-semibold text-slate-900 transition hover:bg-amber-400">
+0050:                   Add to Cart
+0051:                 </button>
+0052:               </div>
+0053:             </article>
+0054:           ))}
+0055:         </div>
+0056:         <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+0057:           <h3 className="text-lg font-semibold">Cart Summary</h3>
+0058:           <ul className="mt-3 space-y-2">
+0059:             {cart.map((item) => (
+0060:               <li key={item.id} className="rounded-lg bg-white p-3 text-sm dark:bg-slate-900">
+0061:                 <div className="flex justify-between">
+0062:                   <span>{item.name}</span>
+0063:                   <span>Rs. {item.price * item.qty}</span>
+0064:                 </div>
+0065:                 <div className="mt-2 flex items-center gap-2">
+0066:                   <button onClick={() => changeQuantity(item.id, 'dec')} className="rounded bg-slate-200 px-2 dark:bg-slate-700">-</button>
+0067:                   <span>{item.qty}</span>
+0068:                   <button onClick={() => changeQuantity(item.id, 'inc')} className="rounded bg-slate-200 px-2 dark:bg-slate-700">+</button>
+0069:                 </div>
+0070:               </li>
+0071:             ))}
+0072:             {!cart.length && <li className="text-sm text-slate-500">Your cart is empty.</li>}
+0073:           </ul>
+0074:           <div className="mt-4 rounded-lg bg-slate-900 p-3 text-sm text-white">
+0075:             <p>Total Products: {cart.length}</p>
+0076:             <p>Total Units: {totalItems}</p>
+0077:             <p className="font-semibold text-emerald-300">Payable: Rs. {totalAmount}</p>
+0078:           </div>
+0079:         </aside>
+0080:       </div>
+0081:     </PracticalShell>
+0082:   )
+0083: }
+0084: 
+0085: export default Practical16GroceryApp
+0086: 
+
+================================================================================
+
+PRACTICAL: Practical17_TodoApp
+--------------------------------------------------------------------------------
+FILE: src/pages/Practical17_TodoApp/index.jsx
+0001: import { useEffect, useMemo, useState } from 'react'
+0002: import PracticalShell from '../../components/PracticalShell'
+0003: 
+0004: const FILTERS = ['All', 'Pending', 'Completed']
+0005: 
+0006: function Practical17TodoApp() {
+0007:   const [task, setTask] = useState('')
+0008:   const [todos, setTodos] = useState(() => {
+0009:     const saved = localStorage.getItem('todo-practical-items')
+0010:     return saved ? JSON.parse(saved) : []
+0011:   })
+0012:   const [filter, setFilter] = useState('All')
+0013:   const [editingId, setEditingId] = useState(null)
+0014:   const [editText, setEditText] = useState('')
+0015: 
+0016:   const addTodo = () => {
+0017:     if (!task.trim()) return
+0018:     setTodos((prev) => [...prev, { id: crypto.randomUUID(), title: task.trim(), done: false }])
+0019:     setTask('')
+0020:   }
+0021: 
+0022:   const toggleTodo = (id) => {
+0023:     setTodos((prev) => prev.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo)))
+0024:   }
+0025: 
+0026:   const deleteTodo = (id) => setTodos((prev) => prev.filter((todo) => todo.id !== id))
+0027: 
+0028:   const saveEdit = () => {
+0029:     if (!editText.trim()) return
+0030:     setTodos((prev) => prev.map((todo) => (todo.id === editingId ? { ...todo, title: editText.trim() } : todo)))
+0031:     setEditingId(null)
+0032:     setEditText('')
+0033:   }
+0034: 
+0035:   const visibleTodos = useMemo(() => {
+0036:     if (filter === 'Pending') return todos.filter((todo) => !todo.done)
+0037:     if (filter === 'Completed') return todos.filter((todo) => todo.done)
+0038:     return todos
+0039:   }, [todos, filter])
+0040: 
+0041:   useEffect(() => {
+0042:     localStorage.setItem('todo-practical-items', JSON.stringify(todos))
+0043:   }, [todos])
+0044: 
+0045:   return (
+0046:     <PracticalShell id={17} title="Premium Todo App" description="S2 CO3, CO5: Filtered, editable and persistent task manager.">
+0047:       <div className="max-w-2xl space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/70">
+0048:         <div className="flex gap-2">
+0049:           <input
+0050:             value={task}
+0051:             onChange={(event) => setTask(event.target.value)}
+0052:             placeholder="Enter new task"
+0053:             className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none ring-blue-500 focus:ring-2 dark:border-slate-600 dark:bg-slate-900"
+0054:           />
+0055:           <button onClick={addTodo} className="rounded-lg bg-blue-600 px-4 py-2 text-white">Add</button>
+0056:         </div>
+0057:         <div className="flex flex-wrap gap-2">
+0058:           {FILTERS.map((tab) => (
+0059:             <button
+0060:               key={tab}
+0061:               onClick={() => setFilter(tab)}
+0062:               className={`rounded-full px-3 py-1 text-sm transition ${
+0063:                 filter === tab ? 'bg-slate-900 text-white dark:bg-blue-600' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+0064:               }`}
+0065:             >
+0066:               {tab}
+0067:             </button>
+0068:           ))}
+0069:         </div>
+0070:         <ul className="mt-4 space-y-2">
+0071:           {visibleTodos.map((todo) => (
+0072:             <li key={todo.id} className="rounded-lg bg-white p-3 shadow transition hover:shadow-md dark:bg-slate-900">
+0073:               <div className="flex items-center justify-between gap-3">
+0074:                 <label className="flex flex-1 items-center gap-3">
+0075:                   <input type="checkbox" checked={todo.done} onChange={() => toggleTodo(todo.id)} className="h-4 w-4 accent-blue-600" />
+0076:                   {editingId === todo.id ? (
+0077:                     <input value={editText} onChange={(event) => setEditText(event.target.value)} className="w-full rounded border border-slate-300 px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-800" />
+0078:                   ) : (
+0079:                     <span className={`text-sm transition ${todo.done ? 'text-slate-400 line-through' : 'text-slate-800 dark:text-slate-100'}`}>
+0080:                       {todo.title}
+0081:                     </span>
+0082:                   )}
+0083:                 </label>
+0084:                 <div className="flex gap-2 text-xs">
+0085:                   {editingId === todo.id ? (
+0086:                     <button onClick={saveEdit} className="rounded bg-emerald-500 px-2 py-1 text-white">Save</button>
+0087:                   ) : (
+0088:                     <button
+0089:                       onClick={() => {
+0090:                         setEditingId(todo.id)
+0091:                         setEditText(todo.title)
+0092:                       }}
+0093:                       className="rounded bg-amber-500 px-2 py-1 text-white"
+0094:                     >
+0095:                       Edit
+0096:                     </button>
+0097:                   )}
+0098:                   <button onClick={() => deleteTodo(todo.id)} className="rounded bg-rose-500 px-2 py-1 text-white">Delete</button>
+0099:                 </div>
+0100:               </div>
+0101:             </li>
+0102:           ))}
+0103:           {!visibleTodos.length && <li className="text-sm text-slate-500">No tasks in this section.</li>}
+0104:         </ul>
+0105:       </div>
+0106:     </PracticalShell>
+0107:   )
+0108: }
+0109: 
+0110: export default Practical17TodoApp
+0111: 
+
+================================================================================

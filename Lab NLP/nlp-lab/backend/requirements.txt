@@ -1,0 +1,12 @@
+flask
+flask-cors
+nltk
+spacy
+scikit-learn
+gensim
+transformers
+torch
+pandas
+numpy
+matplotlib
+seaborn

@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fb;
+    color: #212529;
+}
+
+.top-header {
+    padding: 20px 24px 8px;
+}
+
+.top-header h1 {
+    margin: 0;
+    color: #0f4ac8;
+}
+
+.top-header p {
+    margin-top: 8px;
+    color: #4d5b78;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    padding: 12px 24px 20px;
+}
+
+.practical-card {
+    background: #ffffff;
+    border: 1px solid #d9e0ef;
+    border-radius: 12px;
+    padding: 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(14, 25, 52, 0.06);
+}
+
+.practical-card:hover {
+    border-color: #95b6ff;
+    transform: translateY(-1px);
+}
+
+.practical-card h3 {
+    margin: 0 0 8px;
+    color: #1d2c50;
+}
+
+.practical-card p {
+    margin: 0;
+    color: #566482;
+    font-size: 0.92rem;
+}
+
+.page-wrap {
+    padding: 14px 24px 18px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #d9e0ef;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.panel h2 {
+    margin: 0 0 8px;
+    color: #1d2c50;
+}
+
+.input-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr;
+}
+
+label {
+    font-size: 0.88rem;
+    color: #344563;
+    font-weight: 600;
+}
+
+textarea,
+input {
+    width: 100%;
+    border: 1px solid #c8d2e7;
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit;
+    background: #fbfcff;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+button {
+    width: fit-content;
+    border: none;
+    border-radius: 8px;
+    background: #0f67ff;
+    color: #fff;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 10px;
+    color: #495d87;
+    font-size: 0.9rem;
+}
+
+.output pre {
+    background: #0d1b2e;
+    color: #f2f6ff;
+    border-radius: 8px;
+    padding: 10px;
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    border: 1px solid #dce2f0;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+th {
+    background: #edf3ff;
+}
+
+.plot-img {
+    margin-top: 8px;
+    max-width: 380px;
+    border: 1px solid #cfd9ef;
+    border-radius: 8px;
+}
+
+footer {
+    border-top: 1px solid #d9e0ef;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    color: #52607d;
+    background: #fff;
+}

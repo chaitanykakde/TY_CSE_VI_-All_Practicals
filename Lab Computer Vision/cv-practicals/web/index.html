@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Computer Vision Practical Lab</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <header>
+        <h1>Computer Vision Practical Lab Dashboard</h1>
+        <p>Select a practical to run implementation scripts and view results.</p>
+        <button id="print-pdf-btn" class="print-pdf-btn">Print Codes PDF</button>
+    </header>
+
+    <main>
+        <section id="practical-grid" class="card-grid"></section>
+        <section id="result-panel" class="result-panel">
+            <h2>Practical Output</h2>
+            <p id="status-text">Click any practical card to run it.</p>
+            <div id="run-metrics" class="run-metrics"></div>
+            <div id="live-controls" class="live-controls hidden">
+                <button id="start-live-btn" class="control-btn">Start Live Feed</button>
+                <button id="stop-live-btn" class="control-btn danger">Close Live Feed</button>
+            </div>
+            <div id="loading-indicator" class="loading-indicator hidden">
+                <span class="spinner"></span>
+                <span>Executing practical... please wait</span>
+            </div>
+            <div id="input-gallery" class="image-gallery"></div>
+            <div id="output-gallery" class="image-gallery"></div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Chaitany Kakde</span>
+        <span>BT24S05F007</span>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

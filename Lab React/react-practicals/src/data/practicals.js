@@ -1,0 +1,20 @@
+// Central metadata for dashboard cards and route generation.
+export const practicals = [
+  { id: 1, title: 'Environment Setup', description: 'React + Vite setup steps and commands.' },
+  { id: 2, title: 'First React App', description: 'Simple React component rendering demo.' },
+  { id: 3, title: 'Calculator', description: 'Working calculator for basic arithmetic operations.' },
+  { id: 4, title: 'Login & Register', description: 'Toggle authentication forms with validation.' },
+  { id: 5, title: 'Function & Class Components', description: 'Examples of both component styles.' },
+  { id: 6, title: 'Parent to Child Props', description: 'Pass and render parent message in child.' },
+  { id: 7, title: 'State & Lifecycle', description: 'useState and useEffect lifecycle behavior.' },
+  { id: 8, title: 'Lists & Keys', description: 'Dynamic list rendering with stable keys.' },
+  { id: 9, title: 'Event Handling', description: 'Click, input and hover event interactions.' },
+  { id: 10, title: 'Composition', description: 'Reusable UI composition pattern in React.' },
+  { id: 11, title: 'Forms', description: 'Controlled form fields and validation basics.' },
+  { id: 12, title: 'Conditional Rendering', description: 'Render UI based on user interaction state.' },
+  { id: 13, title: 'useState Hook', description: 'Counter and multi-state updates demo.' },
+  { id: 14, title: 'Custom Hooks', description: 'Reusable hook implementation and usage.' },
+  { id: 15, title: 'Deployment', description: 'IIS and FileZilla deployment walkthrough.' },
+  { id: 16, title: 'Grocery App', description: 'Mini app with cart and remove functionality.' },
+  { id: 17, title: 'Todo App', description: 'Add, complete and delete todo items.' },
+]
